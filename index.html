@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATISTICS · 陳志凱 25101309</title>
+<meta name="description" content="Statistics: The Science of Learning from Data — a research summary by 陳志凱 (25101309).">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo">σ</span><span>Statistics</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="layout" id="top">
+
+  <!-- ================= LEFT RAIL: easter eggs ================= -->
+  <aside class="rail left" aria-label="Statistics playground (left)">
+    <div class="card egg">
+      <h3>🎲 Law of Large Numbers</h3>
+      <p class="hint">Click the die (or roll 100 at once). Watch every face approach 1/6.</p>
+      <div class="die" id="die" role="button" tabindex="0" aria-label="Roll the die">
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </div>
+      <div class="mini-bars" id="dieBars">
+        <div data-f="1"></div><div data-f="2"></div><div data-f="3"></div><div data-f="4"></div><div data-f="5"></div><div data-f="6"></div>
+      </div>
+      <div class="mini-stats">Rolls: <b id="rollN">0</b> · Mean: <b id="rollMean">–</b> <span title="Expected value of a fair die">(→ 3.5)</span></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button class="btn" id="roll100" type="button">Roll ×100</button>
+        <button class="btn ghost" id="rollReset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/dice.gif" alt="Animated rolling die" width="160" height="160">
+      <img class="gif" src="assets/gifs/regression.gif" alt="Animated scatter plot with a regression line" width="160" height="160">
+      <p class="hint" style="margin:0">Randomness &amp; relationships</p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <section class="hero">
+      <div class="avatar" title="陳志凱">
+        <img src="assets/profile.jpg" alt="Profile photo of 陳志凱" width="160" height="160">
+      </div>
+      <span class="eyebrow">Research Topic</span>
+      <h1 class="big-title" id="bigTitle" aria-label="STATISTICS"></h1>
+      <p class="tagline">The Science of Learning from Data</p>
+      <div class="card id-card">
+        <span class="name">陳志凱</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="sid">🪪 25101309</span>
+        <span class="dot" aria-hidden="true"></span>
+        <a class="mail" href="mailto:s25101309@stu.edu.tw">✉️ s25101309@stu.edu.tw</a>
+      </div>
+    </section>
+
+    <section class="card abstract" aria-labelledby="abs-h">
+      <h2 class="section-title" id="abs-h"><span class="ico">∑</span>Abstract</h2>
+      <p>
+        <span class="hl">Statistics</span> is the science of collecting, organizing, analyzing, and interpreting data in order to make sound decisions under uncertainty. This paper reviews the foundations of the field: its historical development, the difference between <span class="hl">descriptive and inferential statistics</span>, the role of probability and the <span class="hl">Central Limit Theorem</span>, and the core methods of confidence intervals, hypothesis testing, correlation, and regression. To show how these tools work together, the paper follows the five-stage <span class="hl">PPDAC</span> investigation cycle (Problem, Plan, Data, Analysis, Conclusion) through an illustrative example that uses a simulated data set of 60 university students, asking whether following a structured study plan is related to weekly study time and exam performance. In the example, students with a study plan studied significantly more hours per week (p = .025), and study hours strongly predicted exam scores (<span class="hl">r = 0.73, R² = 0.53</span>), with each extra hour linked to about 3 more points. However, the 4.3-point difference in mean scores between the two groups was not statistically significant (p = .085), which illustrates the roles of sample size, effect size, and statistical power. The paper also discusses common misuses of statistics, including confusing <span class="hl">correlation with causation</span>, sampling bias, Simpson's paradox, and over-reliance on p-values. It concludes that <span class="hl">statistical literacy</span> is an essential skill for students and citizens, because it allows people to evaluate evidence critically and make better decisions in a data-driven world.
+      </p>
+      <div class="chips" aria-label="Keywords">
+        <span class="chip">Descriptive statistics</span><span class="chip">Inferential statistics</span><span class="chip">Central Limit Theorem</span>
+        <span class="chip">Hypothesis testing</span><span class="chip">Regression</span><span class="chip">Statistical literacy</span>
+      </div>
+    </section>
+
+    <h2 class="section-title links-title" style="justify-content:center"><span class="ico">🔗</span>Resources</h2>
+    <nav class="links" aria-label="Project resources">
+      <a class="link-card" href="docs/Statistics_Full_Paper.pdf" target="_blank" rel="noopener">
+        <span class="num">01</span><span class="lc-icon">📄</span>
+        <span class="lc-title">Full Paper</span><span class="lc-sub">Read the complete research paper (PDF)</span>
+      </a>
+      <!-- ▼ VIDEO: paste your video link between the quotes of data-video, e.g. data-video="https://youtu.be/xxxx" -->
+      <a class="link-card" id="videoLink" href="#" data-video="Video/Statistics_Summary_edited.mp4" target="_blank" rel="noopener">
+        <span class="num">02</span><span class="lc-icon">🎬</span>
+        <span class="lc-title">Video Report</span><span class="lc-sub">My presentation of the slides</span>
+        <span class="badge" id="videoBadge">Coming soon</span>
+      </a>
+      <a class="link-card" href="docs/Statistics_Summary.pptx" download>
+        <span class="num">03</span><span class="lc-icon">📊</span>
+        <span class="lc-title">Presentation</span><span class="lc-sub">Summary slides (PowerPoint)</span>
+      </a>
+      <a class="link-card" href="quiz.html">
+        <span class="num">04</span><span class="lc-icon">❓</span>
+        <span class="lc-title">Q &amp; A Quiz</span><span class="lc-sub">15 multiple-choice questions</span>
+      </a>
+      <!-- ▼ WEBSITE: once the site is online you may put its address in SITE_URL at the bottom of this file -->
+      <a class="link-card" id="siteLink" href="./">
+        <span class="num">05</span><span class="lc-icon">🌐</span>
+        <span class="lc-title">Website Link</span><span class="lc-sub" id="siteSub">Copy the link to this site</span>
+      </a>
+    </nav>
+
+    <div class="rails-wrap" id="railsWrap"></div>
+  </main>
+
+  <!-- ================= RIGHT RAIL: easter eggs ================= -->
+  <aside class="rail right" aria-label="Statistics playground (right)">
+    <div class="card egg">
+      <h3>🔔 Galton Board</h3>
+      <p class="hint">Drop balls through the pegs and watch a bell curve appear.</p>
+      <canvas class="galton" id="galton" width="420" height="400" aria-label="Galton board simulation"></canvas>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn" id="dropBalls" type="button">Drop 200</button>
+        <button class="btn ghost" id="clearBalls" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/bell-curve.gif" alt="Animated histogram forming a bell curve" width="160" height="160">
+      <h3>💡 Did you know?</h3>
+      <div class="fact" id="fact" aria-live="polite">Click for a random statistics fact.</div>
+      <button class="btn" id="factBtn" type="button">Random fact</button>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  © 2026 陳志凱 · 25101309 · Statistics research website<br>
+  <span title="Secret!">Psst… click the big title 5 times, or type <kbd>sigma</kbd> anywhere.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Video report pop-up player -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video report" aria-hidden="true">
+  <div class="video-box">
+    <div class="video-head">
+      <span>🎬 Video Report · Statistics — 陳志凱</span>
+      <span>
+        <a class="btn ghost" href="Video/Statistics_Summary_edited.mp4" target="_blank" rel="noopener">Open in new tab</a>
+        <button class="btn" id="videoClose" type="button" aria-label="Close video">✕</button>
+      </span>
+    </div>
+    <video id="videoPlayer" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+/* ---------- settings ---------- */
+const SITE_URL = "";   // ← optional: put your published website address here, e.g. "https://yourname.github.io/statistics/"
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+function confetti(n = 60) {
+  const sym = ['σ', 'μ', 'x̄', '∑', 'π', 'p', 'r²', '%', 'Δ', 'β', 'χ²'];
+  const cols = ['#0b3d91', '#1e6fd9', '#5aa9f0', '#9cc8f5', '#f5a524'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti'; s.textContent = sym[i % sym.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.color = cols[i % cols.length];
+    s.style.fontSize = 14 + Math.random() * 22 + 'px';
+    s.style.animationDuration = 2.2 + Math.random() * 2.2 + 's';
+    s.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 5200);
+  }
+}
+
+/* ---------- big title: letters + secret clicks ---------- */
+const title = $('#bigTitle');
+'STATISTICS'.split('').forEach((ch, i) => {
+  const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+  s.style.animationDelay = i * 0.06 + 's'; title.appendChild(s);
+});
+let clicks = 0, clickTimer;
+title.addEventListener('click', () => {
+  clicks++; clearTimeout(clickTimer); clickTimer = setTimeout(() => clicks = 0, 1500);
+  if (clicks >= 5) { clicks = 0; confetti(); toast('🎉 You found an easter egg! 10 letters, 3 S\'s: P(random letter = S) = 0.3'); }
+});
+
+/* ---------- typed secret word ---------- */
+let typed = '';
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea')) return;
+  typed = (typed + e.key.toLowerCase()).slice(-5);
+  if (typed === 'sigma') { confetti(80); toast('σ unlocked! Standard deviation measures how spread out data are.'); }
+});
+
+/* ---------- dice: law of large numbers ---------- */
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const counts = [0, 0, 0, 0, 0, 0]; let total = 0, sum = 0;
+const die = $('#die'), pips = die.querySelectorAll('.pip');
+function showFace(v) { pips.forEach((p, i) => p.classList.toggle('on', PIPS[v].includes(i))); }
+function renderDice() {
+  const bars = document.querySelectorAll('#dieBars div');
+  const mx = Math.max(...counts, 1);
+  bars.forEach((b, i) => { b.style.height = (4 + counts[i] / mx * 62) + 'px'; b.title = counts[i] + ' rolls'; });
+  $('#rollN').textContent = total; $('#rollMean').textContent = total ? (sum / total).toFixed(3) : '–';
+}
+function roll(k = 1) {
+  let v;
+  for (let i = 0; i < k; i++) { v = 1 + Math.floor(Math.random() * 6); counts[v - 1]++; total++; sum += v; }
+  showFace(v); renderDice();
+  die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('rolling');
+  if (total >= 1000 && total - k < 1000) { confetti(40); toast(`1,000 rolls! Mean = ${(sum / total).toFixed(3)} — very close to 3.5. That's the Law of Large Numbers.`, 4200); }
+}
+die.addEventListener('click', () => roll(1));
+die.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); roll(1); } });
+$('#roll100').addEventListener('click', () => roll(100));
+$('#rollReset').addEventListener('click', () => { counts.fill(0); total = 0; sum = 0; renderDice(); });
+showFace(6); renderDice();
+
+/* ---------- Galton board ---------- */
+const cv = $('#galton'), ctx = cv.getContext('2d');
+const ROWS = 10, BINS = ROWS + 1, GW = cv.width, GH = cv.height, PEG_TOP = 30, PEG_GAP = 19, BIN_W = GW / (BINS + 1);
+let binsG = new Array(BINS).fill(0), balls = [], queued = 0, anim = null;
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function drawGalton() {
+  ctx.clearRect(0, 0, GW, GH);
+  const peg = css('--muted'), bar = css('--accent'), ball = css('--primary');
+  ctx.fillStyle = peg;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c <= r; c++) {
+    const x = GW / 2 + (c - r / 2) * BIN_W, y = PEG_TOP + r * PEG_GAP;
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill();
+  }
+  const mx = Math.max(...binsG, 8), base = GH - 6, maxH = GH - (PEG_TOP + ROWS * PEG_GAP) - 20;
+  ctx.fillStyle = bar;
+  binsG.forEach((n, i) => {
+    const h = n / mx * maxH, x = GW / 2 + (i - ROWS / 2) * BIN_W - BIN_W * .4;
+    ctx.fillRect(x, base - h, BIN_W * .8, h);
+  });
+  ctx.fillStyle = ball;
+  balls.forEach(b => { ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, 7); ctx.fill(); });
+}
+function step() {
+  if (queued > 0 && Math.random() < .55) { balls.push({ x: GW / 2, y: 8, row: 0, pos: 0, tx: GW / 2 }); queued--; }
+  balls.forEach(b => {
+    b.y += 6; b.x += (b.tx - b.x) * .35;
+    if (b.row < ROWS && b.y >= PEG_TOP + b.row * PEG_GAP - 4) {
+      const right = Math.random() < .5; b.pos += right ? 1 : 0; b.row++;
+      b.tx = GW / 2 + (b.pos - b.row / 2) * BIN_W;
+    }
+    if (b.row >= ROWS && b.y > PEG_TOP + ROWS * PEG_GAP + 10) { binsG[b.pos]++; b.done = true; }
+  });
+  balls = balls.filter(b => !b.done);
+  drawGalton();
+  if (balls.length || queued) anim = requestAnimationFrame(step); else anim = null;
+}
+$('#dropBalls').addEventListener('click', () => { queued += 200; if (!anim) anim = requestAnimationFrame(step); });
+$('#clearBalls').addEventListener('click', () => { binsG.fill(0); balls = []; queued = 0; drawGalton(); });
+drawGalton();
+new MutationObserver(drawGalton).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---------- random facts ---------- */
+const FACTS = [
+  'The word "statistics" comes from the Latin status — it began as collecting facts about the state.',
+  'William Gosset published the t-test in 1908 under the pen name "Student" because his employer, a brewery, preferred he not use his real name.',
+  'In a group of just 23 people, there is about a 50% chance that two share a birthday.',
+  'About 95% of values in a normal distribution lie within 2 standard deviations of the mean.',
+  'Francis Galton coined "regression toward mediocrity" while studying the heights of parents and children (1886).',
+  'Correlation is not causation: ice-cream sales and drownings both rise in summer — heat drives both.',
+  'Simpson\'s paradox: a trend inside every group can reverse when the groups are combined.',
+  'Florence Nightingale used her "rose diagram" charts in the 1850s to show that most soldiers died from preventable disease.',
+  'A p-value is NOT the probability that the null hypothesis is true (ASA statement, 2016).',
+  'The Central Limit Theorem says sample means become roughly normal even when the population is skewed.',
+  'Bradley Efron\'s bootstrap (1979) estimates uncertainty by resampling the data thousands of times.',
+];
+let lastFact = -1;
+$('#factBtn').addEventListener('click', () => {
+  let i; do { i = Math.floor(Math.random() * FACTS.length); } while (i === lastFact); lastFact = i;
+  const f = $('#fact'); f.style.opacity = 0; setTimeout(() => { f.textContent = FACTS[i]; f.style.opacity = 1; }, 200);
+});
+
+/* ---------- link 2: video ---------- */
+const vid = $('#videoLink');
+const modal = $('#videoModal'), player = $('#videoPlayer');
+function closeVideo() { player.pause(); modal.classList.remove('show'); modal.setAttribute('aria-hidden', 'true'); vid.focus(); }
+if (vid.dataset.video) {
+  const src = vid.dataset.video;
+  vid.href = src; $('#videoBadge').remove();
+  if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {            // local video file → play it in the pop-up player
+    vid.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!player.getAttribute('src')) player.src = src;
+      modal.classList.add('show'); modal.setAttribute('aria-hidden', 'false');
+      player.play().catch(() => {});
+      $('#videoClose').focus();
+    });
+  }                                                      // otherwise (YouTube etc.) the link simply opens in a new tab
+} else vid.addEventListener('click', (e) => { e.preventDefault(); toast('🎬 The video report is coming soon!'); });
+$('#videoClose').addEventListener('click', closeVideo);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('show')) closeVideo(); });
+
+/* ---------- link 5: website ---------- */
+const url = SITE_URL || location.href.split('#')[0];
+const site = $('#siteLink'); site.href = url;
+site.addEventListener('click', async (e) => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(url); toast('🔗 Website link copied: ' + url, 3500); }
+  catch { toast('🌐 ' + url, 4000); }
+});
+
+/* ---------- move rails under the content on small screens ---------- */
+const wrap = $('#railsWrap'), left = document.querySelector('.rail.left'), right = document.querySelector('.rail.right'), layout = document.querySelector('.layout');
+function placeRails() {
+  if (window.innerWidth < 1220) { if (left.parentElement !== wrap) { wrap.append(left, right); wrap.style.marginTop = '28px'; } }
+  else if (left.parentElement !== layout) { layout.prepend(left); layout.append(right); wrap.style.marginTop = '0'; }
+}
+placeRails(); addEventListener('resize', placeRails);
+</script>
+</body>
+</html>

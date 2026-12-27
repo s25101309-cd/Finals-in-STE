@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics Q&amp;A Quiz · 陳志凱 25101309</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">σ</span><span>← Back to Statistics</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="quiz-wrap">
+  <div class="quiz-head">
+    <span class="eyebrow">Question &amp; Answer</span>
+    <h1>Statistics Quiz</h1>
+    <p style="color:var(--muted);margin:0">15 multiple-choice questions based on the abstract and the presentation. Choose one answer for each.</p>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <small style="color:var(--muted)"><span id="answered">0</span> / 15 answered</small>
+  </div>
+
+  <form id="quiz"></form>
+
+  <div class="quiz-actions">
+    <button class="btn" id="submit" type="button">Check my answers</button>
+    <button class="btn ghost" id="retry" type="button">Try again</button>
+  </div>
+
+  <div class="card result" id="result" style="margin-top:24px" aria-live="polite">
+    <div class="score-big" id="score"></div>
+    <p id="verdict" style="font-size:18px;margin:6px 0 0"></p>
+  </div>
+</div>
+
+<footer>© 2026 陳志凱 · 25101309 · <a href="index.html">Back to the main page</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const Q = [
+  { q: 'Which definition of statistics is used in the abstract?',
+    o: ['The study of numbers and arithmetic only', 'The science of collecting, organizing, analyzing and interpreting data to make sound decisions under uncertainty', 'A branch of computer programming', 'The collection of government records only'],
+    a: 1, e: 'Statistics is the science of collecting, organizing, analyzing and interpreting data to make sound decisions under uncertainty.' },
+  { q: 'Which branch of statistics SUMMARIZES the data you already have using tables, graphs, the mean and the standard deviation?',
+    o: ['Inferential statistics', 'Bayesian statistics', 'Descriptive statistics', 'Experimental statistics'],
+    a: 2, e: 'Descriptive statistics summarizes the data at hand; inferential statistics draws conclusions about a population from a sample.' },
+  { q: 'A number that describes a whole POPULATION (such as μ) is called a…',
+    o: ['Statistic', 'Parameter', 'Variable', 'Sample'],
+    a: 1, e: 'Population summaries are parameters (μ, σ); sample summaries are statistics (x̄, s).' },
+  { q: 'According to the 68–95–99.7 rule, about what percentage of values in a normal distribution fall within 2 standard deviations of the mean?',
+    o: ['68%', '90%', '95%', '99.7%'],
+    a: 2, e: 'About 68% fall within 1 SD, 95% within 2 SD, and 99.7% within 3 SD.' },
+  { q: 'What does the Central Limit Theorem say?',
+    o: ['Every population is normally distributed', 'For large samples, the distribution of the sample mean is approximately normal, even if the population is skewed', 'The median always equals the mean', 'Large samples are always unbiased'],
+    a: 1, e: 'Even a skewed population gives a near-normal bell curve of sample means, with standard error σ/√n.' },
+  { q: 'What do the letters in the PPDAC cycle stand for?',
+    o: ['Predict, Prove, Decide, Apply, Check', 'Problem, Plan, Data, Analysis, Conclusion', 'Population, Probability, Distribution, Average, Correlation', 'Plan, Practice, Data, Accuracy, Confidence'],
+    a: 1, e: 'PPDAC = Problem, Plan, Data, Analysis, Conclusion — and the cycle repeats.' },
+  { q: 'In the illustrative example, how many students were in the (simulated) data set?',
+    o: ['30', '45', '60', '120'],
+    a: 2, e: '60 simulated students: 30 with a study plan and 30 without.' },
+  { q: 'What was the correlation (r) between weekly study hours and exam score in the example?',
+    o: ['r = −0.73', 'r = 0.25', 'r = 0.53', 'r = 0.73'],
+    a: 3, e: 'r = 0.73, a strong positive relationship. (0.53 is R², not r.)' },
+  { q: 'R² = 0.53 in the example means that…',
+    o: ['53% of students passed the exam', 'Study hours explained about 53% of the variation in exam scores', 'The p-value was 0.53', 'The mean score was 53'],
+    a: 1, e: 'R² is the proportion of variation in y explained by the regression line.' },
+  { q: 'About how many extra exam points was each extra hour of weekly study linked to?',
+    o: ['About 0.5 points', 'About 3 points', 'About 10 points', 'About 25 points'],
+    a: 1, e: 'The regression slope was about 3 (2.98) points per hour.' },
+  { q: 'Was the 4.3-point difference in mean exam scores between the two groups statistically significant at α = 0.05?',
+    o: ['Yes, p = .025', 'Yes, p < .001', 'No, p = .085', 'No, p = .53'],
+    a: 2, e: 'p = .085 > .05, so it was not significant. (p = .025 was for study HOURS, which was significant.)' },
+  { q: 'What does a non-significant result like p = .085 tell us?',
+    o: ['The study plan definitely has no effect', 'The data are wrong', 'There is not enough evidence at α = .05 — the effect may still exist, especially with a small sample (low power)', 'The null hypothesis is proven true'],
+    a: 2, e: 'Absence of significance is not proof of no effect. Sample size, effect size and power matter.' },
+  { q: 'Ice-cream sales and drownings rise together in summer. Which misuse of statistics would it be to say ice cream causes drowning?',
+    o: ['Sampling bias', 'Confusing correlation with causation', 'Simpson\'s paradox', 'Rounding error'],
+    a: 1, e: 'A confounding variable (hot weather) drives both. Correlation is not causation.' },
+  { q: 'Simpson\'s paradox describes a situation in which…',
+    o: ['A trend inside groups disappears or reverses when the groups are combined', 'The mean is larger than the median', 'A sample is too small', 'Two variables have r = 0'],
+    a: 0, e: 'A lurking variable unevenly spread across groups can reverse the combined trend.' },
+  { q: 'Besides p-values, what should researchers also report, according to the paper?',
+    o: ['Only the sample size', 'Effect sizes and confidence intervals', 'The names of the participants', 'Nothing else is needed'],
+    a: 1, e: 'Over-reliance on p-values is a misuse; report effect sizes and confidence intervals too (ASA, 2016).' },
+];
+
+const form = document.getElementById('quiz');
+const L = 'ABCD';
+Q.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'card q'; div.id = 'q' + i;
+  div.innerHTML = `<h3><span class="qn">${i + 1}</span><span>${item.q}</span></h3>` +
+    item.o.map((t, k) => `<label class="opt"><input type="radio" name="q${i}" value="${k}"><b>${L[k]}.</b> <span>${t}</span></label>`).join('') +
+    `<div class="explain">💡 ${item.e}</div>`;
+  form.appendChild(div);
+});
+
+function progress() {
+  const n = Q.filter((_, i) => form.querySelector(`input[name=q${i}]:checked`)).length;
+  document.getElementById('answered').textContent = n;
+  document.getElementById('bar').style.width = (n / Q.length * 100) + '%';
+  return n;
+}
+form.addEventListener('change', progress);
+
+let toastTimer;
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800); }
+
+document.getElementById('submit').addEventListener('click', () => {
+  const n = progress();
+  if (n < Q.length) {
+    toast(`Please answer all questions (${Q.length - n} left).`);
+    const first = Q.findIndex((_, i) => !form.querySelector(`input[name=q${i}]:checked`));
+    document.getElementById('q' + first).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  let score = 0;
+  Q.forEach((item, i) => {
+    const box = document.getElementById('q' + i); box.classList.add('graded');
+    const chosen = +form.querySelector(`input[name=q${i}]:checked`).value;
+    box.querySelectorAll('.opt').forEach((lab, k) => {
+      lab.classList.toggle('correct', k === item.a);
+      lab.classList.toggle('wrong', k === chosen && k !== item.a);
+    });
+    box.querySelectorAll('input').forEach(inp => inp.disabled = true);
+    if (chosen === item.a) score++;
+  });
+  const pct = Math.round(score / Q.length * 100);
+  document.getElementById('score').textContent = `${score} / ${Q.length}`;
+  document.getElementById('verdict').textContent =
+    pct === 100 ? '🏆 Perfect score! You are statistically significant (p < .001).' :
+    pct >= 80 ? `🎉 Excellent — ${pct}%. Well above the mean!` :
+    pct >= 60 ? `👍 Good job — ${pct}%. Review the explanations to improve.` :
+    `📚 ${pct}%. Read the abstract and slides again, then retry!`;
+  const r = document.getElementById('result'); r.classList.add('show');
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('retry').addEventListener('click', () => {
+  form.reset();
+  document.querySelectorAll('.q').forEach(b => { b.classList.remove('graded'); b.querySelectorAll('.opt').forEach(l => l.classList.remove('correct', 'wrong')); b.querySelectorAll('input').forEach(i => i.disabled = false); });
+  document.getElementById('result').classList.remove('show');
+  progress(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
